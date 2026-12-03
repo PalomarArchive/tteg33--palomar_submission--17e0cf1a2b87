@@ -1,0 +1,29 @@
+Local verification of the standalone D_NP source, 2 December 2026
+Lean 4.35.0-rc2, x86_64 Linux
+
+Lake build of Challenge, Solution and DiophantineNP
+Build completed successfully (3865 jobs).
+
+Transitive axiom audit of both Solution declarations
+DiophantineNPRegistry.nativeVerifier uses [propext, Classical.choice, Quot.sound]
+DiophantineNPRegistry.classEquality uses [propext, Classical.choice, Quot.sound]
+
+Comparator against a separately compiled canonical Challenge
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+exit code 0 elapsed 288 seconds
+
+Con-ron replay of the same Solution export
+con-ron: accepted 71795 declarations (--verified)
+
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+
+elapsed 164 seconds
+
+Full project audit (Audit.lean)
+Checked dependencies of 7804 project declarations, including 2669 theorem declarations. Axioms: [propext,
+ Classical.choice,
+ Quot.sound].

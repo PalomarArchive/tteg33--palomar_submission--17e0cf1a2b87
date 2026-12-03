@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "A fixed Diophantine verifier for native binary bitwise inclusion"
+  description: >-
+    For nonnegative integers a and b, bitwise inclusion means that every set bit
+    of a is set in b. One integer polynomial with a fixed number of witness
+    variables represents this relation at every input width n. When inclusion
+    holds, some zero has total signed witness length at most (n + 2)^C for a
+    fixed exponent C. Every integer zero certifies inclusion. The construction
+    encodes selected bit positions by modular idempotents and represents the
+    output of fixed finite-arithmetic formulas with majority by Diophantine
+    equations. Applied to packed register computations, it establishes equality
+    between bounded Diophantine languages and languages with polynomial-time
+    verifiers, both defined over binary-encoded natural numbers.
+  authors: ["Jingyang Yu"]
+  responsible_maintainers: ["Jingyang Yu"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.LO", "cs.CC"]
+  msc2020: ["68Q15", "03D15"]
+
+sources:
+  - title: "A fixed Diophantine verifier for native binary bitwise inclusion"
+    authors: ["Jingyang Yu"]
+    type: paper
+    id: "https://github.com/tteg33/math/blob/45c1975f3514bd14107de7bfe516efc7aa487922/complexity_theory/D_NP/lean/DiophantineNP/manuscript/Native_Bitwise_Inclusion_Revised.tex"
+    location: "Theorem 1.1, Corollary 1.2, and the appendix on the Lean formalization."
+    relationship: formalizes
+    note: >-
+      The companion manuscript presents the modular idempotent construction,
+      the bounded representation of finite-arithmetic formula outputs, and the
+      register computation that gives the class equality.
+  - title: "Diophantine complexity"
+    authors: ["Leonard Adleman", "Kenneth Manders"]
+    type: paper
+    id: "https://doi.org/10.1109/SFCS.1976.13"
+    location: "17th Annual Symposium on Foundations of Computer Science (1976), pp. 81–88."
+    relationship: background
+    note: "Source of the bounded Diophantine complexity question."
+  - title: "Register machine proof of the theorem on exponential Diophantine representation of enumerable sets"
+    authors: ["James P. Jones", "Yuri V. Matiyasevich"]
+    type: paper
+    id: "https://doi.org/10.2307/2274135"
+    location: "Journal of Symbolic Logic 49 (1984), §5, in particular p. 827."
+    relationship: adapts
+    note: >-
+      Supplies the sufficient bitwise-inclusion criterion. The development checks
+      a counterexample to the printed halving-selector implication (49)–(50)
+      and uses a corrected selector and a fixed family of masks.
+  - title: "Uniform constant-depth threshold circuits for division and iterated multiplication"
+    authors: ["William Hesse", "Eric Allender", "David A. Mix Barrington"]
+    type: paper
+    id: "https://people.cs.rutgers.edu/~allender/papers/division.pdf"
+    location: "Journal of Computer and System Sciences 65 (2002), Corollary 6.3."
+    relationship: formalizes
+    note: >-
+      The formalized first-order majority formulas for iterated multiplication
+      supply the width-dependent words used by the verifier.
+  - title: "On the bounded version of Hilbert's tenth problem"
+    authors: ["Chris Pollett"]
+    type: paper
+    id: "https://www.cs.sjsu.edu/faculty/pollett/papers/hilbert10.pdf"
+    location: "Archive for Mathematical Logic 42 (2003), pp. 469–488."
+    relationship: background
+    note: "Provides the per-coordinate witness convention compared in the development."
+  - title: "On Diophantine complexity and statistical zero-knowledge arguments"
+    authors: ["Helger Lipmaa"]
+    type: paper
+    id: "https://doi.org/10.1007/978-3-540-40061-5_26"
+    location: "ASIACRYPT 2003, Theorem 3."
+    relationship: adapts
+    note: >-
+      The power graph in the manuscript adds an internal cutoff to a bounded
+      Pell construction so that every integer zero is sound.
+
+related_formalizations:
+  - id: "https://github.com/tteg33/math/tree/45c1975f3514bd14107de7bfe516efc7aa487922/complexity_theory/D_NP/lean/DiophantineNP"
+    relationship: builds-on
+    note: "Public source of the Lean proof being prepared for registry comparison."
+
+status:
+  scope: >-
+    The verifier polynomial has two native numerical inputs and fixed arity.
+    The width bound used for completeness is a parameter of the theorem.
+    The exponent and the polynomial are existential. The class equality uses
+    sets of natural numbers, polynomial total bit budgets on fixed tuples of
+    natural witnesses, and a deterministic polynomial-time verifier over framed
+    binary tapes in mathlib's Turing machine model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.2 Astra"]
+      framework: "ChatGPT"
+      tool_setup: >-
+        GPT-6.2 Astra surveyed the literature, revised the exposition, supplied
+        the numerical counterexample to the printed Jones–Matiyasevich halving
+        implication, suggested the modular idempotent argument, and formalized
+        the proof in Lean 4.
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Ported the Lean 4.24 development to Lean 4.35.0-rc2 and the corresponding
+        mathlib release. Prepared the registry comparison modules, metadata,
+        and project packaging.
+  notes: "The companion manuscript gives its AI disclosure after the bibliography."
+
+fidelity:
+  divergences: >-
+    The class theorem compares a bounded equation and a certificate verifier on
+    framed binary natural numbers. The development does not construct a
+    single-tape nondeterministic machine on arbitrary raw input strings. The
+    class equality uses a fixed family of bitwise-inclusion tests in place of
+    the exact single-mask normal form in Jones and Matiyasevich. The total-bit
+    bound counts one extra sign bit per integer witness in the native theorem.
+    The estimate for the size of one fully expanded evaluation in the manuscript
+    is separate from the existential exponent in the theorem.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No independent mathematical review of the correspondence is documented.
+    The upstream verification record reports a clean build, a project-level
+    kernel replay with cached external dependencies, and an axiom audit on
+    27 November 2026 for the original Lean 4.24.0 snapshot. For this port,
+    the full Lean 4.35.0-rc2 build and a local Comparator run on both targets
+    passed. NanoDa and the default Lean kernel accepted the exported proof.
+    Con-ron independently accepted all 71,795 declarations in the same export.
+    The public snapshot still requires Palomar’s official preflight.
+
+alignment:
+  namespace: "DiophantineNPRegistry"
+  statements:
+    - source: "Yu, Theorem 1.1 (native bitwise inclusion)"
+      lean: "DiophantineNPRegistry.nativeVerifier"
+      module: "Solution"
+      note: >-
+        The registered statement quantifies the integer polynomial, arity and
+        exponent before the inputs. Its proof uses DiophantineNP.nativeVerifier.
+    - source: "Yu, Corollary 1.2 (Diophantine complexity)"
+      lean: "DiophantineNPRegistry.classEquality"
+      module: "Solution"
+      note: >-
+        DiophantineNP.classEquality establishes equality for the two verifier
+        and witness conventions spelled out in the Challenge.

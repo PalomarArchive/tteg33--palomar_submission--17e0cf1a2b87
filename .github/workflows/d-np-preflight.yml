@@ -1,0 +1,27 @@
+name: D_NP Palomar preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      relationship:
+        type: choice
+        description: Your relationship to this formalization
+        required: true
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"D_NP","comparator_config_path":"D_NP/comparator.json","authorization_relationship":{0}}}', toJSON(inputs.relationship)) }}
